@@ -33,17 +33,23 @@ nav { gap: 24px; color: #b4b6bc; }
 .about, .faq { padding-block: 80px; }
 .intro { align-items: start; gap: 10px; }
 .badge { width: fit-content; padding: 8px 14px 8px 8px; gap: 12px; border: 1px solid #414349; border-radius: 99px; font-size: 20px; height: 46px; }
-.intro h2, .faq h2 { font-size: 44px; line-height: 56px; font-weight: 400; text-wrap: balance; }
+.intro h2, .faq-subtitle { font-size: 44px; line-height: 56px; font-weight: 400; text-wrap: balance; }
 .intro h2 { margin-top: 32px; }
 .intro > p { text-align: right; font-size: 20px; line-height: 28px; }
 .cards { margin-top: 42px; display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; }
 .cards article { padding: 32px; border-radius: 24px; background: #26272b; min-height: 312px; }
 .cards article > span { width: 48px; height: 48px; border: 1px solid #414349; border-radius: 50%; display: grid; place-items: center; }
-.cards h3, .faq > div > p, summary { font-size: 28px; line-height: 34px; font-weight: 400; }
+.cards h3, summary { font-size: 28px; line-height: 34px; font-weight: 400; }
 .cards h3 { margin-top: 86px; }
 .cards p { margin-top: 16px; }
 .faq { grid-template-columns: minmax(0,448fr) minmax(0,688fr); align-items: start; }
-.faq h2 { margin-top: 64px; }
+.faq-title {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
 details { padding: 0 16px 7px; border-bottom: 1px solid #414349; }
 details + details { margin-top: 32px; }
 summary { cursor: pointer; list-style: none; padding: 16px 24px 16px 0; position: relative; }
@@ -84,7 +90,6 @@ address { display: grid; gap: 12px; font-style: normal; overflow-wrap: anywhere;
   .cards { grid-template-columns: 1fr; gap: 16px; }
   .cards article { min-height: 0; }
   .cards h3 { margin-top: 36px; }
-  .faq h2 { margin-top: 20px; }
   .footer-top { grid-template-columns: 1fr 1fr; gap: 24px; }
   .tag { grid-column: span 2; flex-wrap: wrap; gap: 12px; }
   .credits { flex-wrap: wrap; gap: 16px; }
