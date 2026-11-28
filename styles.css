@@ -1,5 +1,5 @@
 * { box-sizing: border-box; }
-:root { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; color: #f1f1f3; background: #1e1e1e; }
+:root { --page-background: #1e1e1e; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; color: #f1f1f3; background: var(--page-background); }
 body, h1, h2, h3, p { margin: 0; }
 button, a { font: inherit; color: inherit; }
 a { text-decoration: none; }
@@ -15,18 +15,20 @@ nav { gap: 24px; color: #b4b6bc; }
 .pill.dark { justify-self: end; background: #383838; color: #b4b6bc; border: 1px solid #414349; min-width: 134px; }
 .hero { text-align: center; padding: 96px 16px 0; height: 954px; overflow: hidden; }
 .hero h1 { font-size: clamp(40px, 5vw, 60px); line-height: .99; }
-.hero p, .feature p, .cards p { font-size: 20px; line-height: 32px; color: #d2d3d5; }
+.hero p, .cards p { font-size: 20px; line-height: 32px; color: #d2d3d5; }
 .hero p { margin: 26px auto 32px; max-width: 768px; }
 .hero .pill { margin: auto; }
 .team { display: block; width: min(765px,100%); height: 594px; margin: 38px auto 0; object-fit: contain; }
-.features { background: #414349; padding: 160px 0 80px; }
+.features { background: #fff; color: #161616; padding: 160px 0 80px; }
 .feature, .intro, .faq { display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: 64px; }
 .feature + .feature { margin-top: 160px; }
 .feature.reverse .photo { order: -1; }
 .photo { width: 100%; height: 600px; object-fit: cover; border-radius: 24px; }
 .label { gap: 12px; min-height: 40px; }
 .feature h2 { font-size: 36px; line-height: 40px; font-weight: 500; margin: 42px 0; }
-.feature .pill { margin-top: 16px; }
+.feature p { font-size: 20px; line-height: 32px; color: #424448; }
+.feature .pill { margin-top: 16px; background: #1e1e1e; color: #fff; }
+.feature .pill:hover { filter: brightness(1.25); }
 .about, .faq { padding-block: 80px; }
 .intro { align-items: start; gap: 10px; }
 .badge { width: fit-content; padding: 8px 14px 8px 8px; gap: 12px; border: 1px solid #414349; border-radius: 99px; font-size: 20px; height: 46px; }
@@ -49,12 +51,12 @@ summary::after { content: ''; position: absolute; right: 0; top: 19px; width: 16
 details[open] summary::after { background-image: url('assets/imgChevronDown.svg'); }
 details p { padding: 7px 0 16px; line-height: 24px; color: #b4b6bc; }
 .inline, address a { text-decoration: underline; }
-footer { background: white; color: #333; padding: 60px 0; }
+footer { background: var(--page-background); color: #fff; padding: 60px 0; }
 .footer-top { display: grid; grid-template-columns: 55% 18% auto; }
 .footer-top h3 { font-size: 20px; font-weight: 500; margin-bottom: 12px; }
 .footer-top span, .footer-top button { display: block; line-height: 24px; margin-bottom: 8px; }
 .tag { display: flex; align-items: flex-start; gap: 32px; font-size: 20px; }
-.footer-logo { display: block; width: 100%; margin-top: 40px; }
+.footer-logo { filter: brightness(0) invert(1); display: block; width: 100%; margin-top: 40px; }
 .credits { display: flex; align-items: center; justify-content: space-between; margin-top: 40px; font-size: 20px; }
 .credits div { gap: 16px; font-size: 16px; }
 dialog { color: #f1f1f3; background: #26272b; border: 1px solid #555; border-radius: 24px; padding: 32px; width: min(420px,94%); }
@@ -92,6 +94,7 @@ nav [aria-current="page"] { color: #fff; text-decoration: underline; text-underl
 .pill { gap: .8em; }
 .team { transform-origin: center 70%; }
 .eyebrow, .feature .label { color: #c8ccd0; font-size: .83rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
+.feature .label { color: #424448; }
 .interior { padding-block: clamp(64px,8vw,128px); }
 .interior h1 { font-size: clamp(44px,6vw,84px); line-height: 1.01; letter-spacing: -.052em; margin: 20px 0; text-wrap: balance; }
 .lead { font-size: clamp(20px,2vw,26px); line-height: 1.45; max-width: 54ch; color: #d7d8db; }
@@ -118,7 +121,7 @@ figcaption { margin-top: 12px; }
 .contact dd { margin: 0; font-size: clamp(17px,2vw,24px); overflow-wrap: anywhere; }
 .contact dd + dt { margin-top: 22px; padding-top: 22px; border-top: 1px solid #424448; }
 .footline { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
-footer nav, footer nav [aria-current="page"] { color: #333; }
+footer nav, footer nav [aria-current="page"] { color: inherit; }
 @media(max-width:800px) {
   .plans, .bio, .contact { grid-template-columns: 1fr; }
   .plans { margin-top: 32px; }
