@@ -158,7 +158,6 @@ footer nav, footer nav [aria-current="page"] { color: inherit; }
   max-width: 42ch;
   font-size: 18px;
   line-height: 1.6;
-  color: #c7c8cc;
 }
 .inclusion-portrait {
   width: 90%;
@@ -185,9 +184,12 @@ footer nav, footer nav [aria-current="page"] { color: inherit; }
 }
 
 .inclusion-section {
-  background: var(--page-background);
-  color: #f1f1f3;
+  background: #fff;
+  color: #161616;
 }
+
+.inclusion-section .inclusion { border-bottom: 0; }
+.inclusion-copy .lead, .inclusion-copy p:not(.lead) { color: inherit; }
 
 .careers-hero {
   background: radial-gradient(ellipse at 85% 35%, #404249, var(--page-background) 68%);
