@@ -156,7 +156,8 @@ footer nav, footer nav [aria-current="page"] { color: inherit; }
   color: #c7c8cc;
 }
 .inclusion-portrait {
-  position: relative;
+  width: 90%;
+  justify-self: center;
   padding-top: 16px;
   margin: 0;
   overflow: hidden;
@@ -172,17 +173,6 @@ footer nav, footer nav [aria-current="page"] { color: inherit; }
   object-position: center top;
   border-radius: 0;
   background: transparent;
-}
-.inclusion-portrait figcaption {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  margin: 0;
-  padding: 4px 10px;
-  border-radius: 20px;
-  background: #1e1e1e;
-  color: #fff;
-  font-size: .75rem;
 }
 
 @media (max-width: 800px) {
